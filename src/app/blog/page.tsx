@@ -5,8 +5,8 @@ import { getPublishedBlogPosts } from "@/lib/cms";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Golf Cart Journal",
-  description: "Guides, news, and practical advice from CartScout.",
+  title: "Golf Cart Buying Advice, Guides & News",
+  description: "Read golf cart buying advice, price guides and practical articles for choosing and using golf carts in South Africa.",
   path: "/blog",
 });
 

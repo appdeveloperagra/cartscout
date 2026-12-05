@@ -5,9 +5,9 @@ import { getPublicServiceAreas } from "@/lib/cms";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Golf Cart Location Guides",
+  title: "Golf Cart Sales & Hire by Province in South Africa",
   description:
-    "Browse South African province guides for golf cart purchase and rental enquiries. Confirm availability and delivery arrangements for your address.",
+    "Explore golf cart sales and hire information by South African province. Ask CartScout to confirm current availability, pricing and delivery for your location.",
   path: "/locations",
 });
 

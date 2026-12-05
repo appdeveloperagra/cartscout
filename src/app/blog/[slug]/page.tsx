@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Markdown from "react-markdown";
 import { RequestTimeMarker } from "@/components/request-time-marker";
 import { getPublishedBlogPost } from "@/lib/cms";
-import { createPageMetadata } from "@/lib/site-seo";
+import { createPageMetadata, siteOrigin } from "@/lib/site-seo";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -20,6 +20,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: post.seo_title || post.title,
     description: post.seo_description || post.excerpt,
     path: `/blog/${post.slug}`,
+    type: "article",
+    imageAlt: `${post.title} - CartScout golf cart article`,
+    publishedTime: post.published_at ?? post.created_at,
+    modifiedTime: post.updated_at,
   });
 }
 
@@ -27,9 +31,38 @@ async function BlogArticle({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = await getPublishedBlogPost(slug);
   if (!post) notFound();
+  const articleUrl = new URL(`/blog/${post.slug}`, siteOrigin).toString();
+  const parsedArticleImage = post.featured_image_url
+    ? new URL(post.featured_image_url, siteOrigin)
+    : undefined;
+  const articleImage = parsedArticleImage && ["http:", "https:"].includes(parsedArticleImage.protocol)
+    ? parsedArticleImage.toString()
+    : undefined;
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": articleUrl,
+    mainEntityOfPage: articleUrl,
+    headline: post.title,
+    description: post.seo_description || post.excerpt,
+    datePublished: post.published_at ?? post.created_at,
+    dateModified: post.updated_at,
+    publisher: {
+      "@type": "Organization",
+      name: "CartScout",
+      url: siteOrigin,
+    },
+    ...(articleImage ? { image: [articleImage] } : {}),
+  };
 
   return (
     <main className="content-page blog-article">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li><Link href="/">Home</Link></li>

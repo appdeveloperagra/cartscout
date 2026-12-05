@@ -14,7 +14,13 @@ export async function generateMetadata({ params }: GuideProps): Promise<Metadata
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
-  return createPageMetadata({ title: guide.title, description: guide.description, path: `/guides/${guide.slug}` });
+  return createPageMetadata({
+    title: guide.title,
+    description: guide.description,
+    path: `/guides/${guide.slug}`,
+    type: "article",
+    imageAlt: `${guide.title} - CartScout guide`,
+  });
 }
 
 export default async function GuidePage({ params }: GuideProps) {

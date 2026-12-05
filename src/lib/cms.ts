@@ -10,7 +10,6 @@ import { getFallbackProductCategories, type ProductCategory } from "@/lib/shop-c
 import {
   createCatalogDescription,
   createProductSlug,
-  createProductTitle,
   getCatalogBatteryType,
   getCatalogPassengerCapacity,
   getCatalogPowertrain,
@@ -129,25 +128,21 @@ function mapPublicProduct(product: {
     : (inventory.products as CatalogProduct[]).find(
         (item) => String(item.id) === String(product.source_product_id),
       );
-  const name = catalogEntry?.name ?? createProductTitle(product.name);
+  const name = product.name;
   const usesLocalCatalogImage = product.source_product_id !== null;
-  const slug = catalogEntry?.slug ?? createProductSlug(name);
+  const slug = product.slug || createProductSlug(name);
   const mappedProduct: CatalogProduct = {
     id: product.source_product_id ?? product.id,
     slug,
     name,
-    description: usesLocalCatalogImage ? "" : product.description,
+    description: product.description,
     price: Number(product.price_zar),
     currency: "ZAR",
     url: "",
-    imageUrl: usesLocalCatalogImage
+    imageUrl: product.image_url ?? (usesLocalCatalogImage
       ? catalogEntry?.imageUrl ?? `/images/carts/${slug}.webp`
-      : product.image_url,
-    imageGallery: usesLocalCatalogImage
-      ? []
-      : isStringArray(product.image_gallery)
-        ? product.image_gallery
-        : [],
+      : null),
+    imageGallery: isStringArray(product.image_gallery) ? product.image_gallery : [],
     inStock: product.in_stock,
     passengerCapacity: product.passenger_capacity,
     powertrain: product.powertrain === "electric" || product.powertrain === "gas" || product.powertrain === "other"
@@ -162,10 +157,10 @@ function mapPublicProduct(product: {
           ? category.flatMap(({ slug }) => slug ? [slug] : [])
           : category?.slug ? [category.slug] : [],
       ),
-    seoTitle: usesLocalCatalogImage ? name : product.seo_title,
-    seoDescription: usesLocalCatalogImage
+    seoTitle: product.seo_title ?? (usesLocalCatalogImage ? name : null),
+    seoDescription: product.seo_description ?? (usesLocalCatalogImage
       ? `Explore the ${name} in CartScout's collection. Contact us to confirm specifications, current availability, price, and delivery arrangements.`
-      : product.seo_description,
+      : null),
     attributes: isProductAttributes(product.attributes) ? product.attributes : undefined,
   };
 

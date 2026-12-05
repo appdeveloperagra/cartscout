@@ -15,6 +15,7 @@ export function StructuredData({
       "@type": "Organization",
       ...(organizationId ? { "@id": organizationId, url: siteOrigin } : {}),
       name: "CartScout",
+      logo: new URL("/cartscout-logo.png", siteOrigin).toString(),
       email,
       telephone: phone,
       ...(address.length

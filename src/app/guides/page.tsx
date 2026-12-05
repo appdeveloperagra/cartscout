@@ -4,8 +4,8 @@ import { guides } from "@/lib/guides";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Electric Golf Cart Buying & Rental Guides",
-  description: "Practical golf cart buying, rental, battery and South Africa location guides from CartScout.",
+  title: "Golf Cart Buying, Price & Hire Guides",
+  description: "Compare golf cart prices, learn what to check before buying, and explore practical golf cart hire and ownership guides for South Africa.",
   path: "/guides",
 });
 

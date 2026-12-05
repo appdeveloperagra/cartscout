@@ -6,9 +6,9 @@ import { createPageMetadata } from "@/lib/site-seo";
 import { getPublicFaqs } from "@/lib/cms";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Golf Cart FAQs: Prices, Buying & Hire",
+  title: "Golf Cart FAQs: Prices, Buying & Hire in South Africa",
   description:
-    "Answers about golf cart prices, specifications, purchase and rental enquiries.",
+    "Answers about golf cart prices in South Africa, specifications, buying, hire and rental requests.",
   path: "/faq",
 });
 

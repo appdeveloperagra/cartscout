@@ -19,9 +19,10 @@ export async function generateMetadata({
   if (city) {
     return {
       ...createPageMetadata({
-      title: `Golf Cart Enquiries in ${city.name}`,
+      title: `Golf Cart Sales & Hire in ${city.name}`,
       description: `What to include when asking about golf cart purchase or rental options in ${city.name}. Availability and delivery are confirmed for each address.`,
       path: `/locations/${city.slug}`,
+      imageAlt: `Golf cart information for ${city.name} from CartScout`,
       }),
       robots: { index: false, follow: true },
     };
@@ -31,9 +32,10 @@ export async function generateMetadata({
   if (!province) return {};
 
   return createPageMetadata({
-    title: `Golf Cart Enquiries in ${province.name}`,
-    description: `Golf cart purchase and rental considerations for ${province.name}. Ask CartScout to confirm availability and delivery for your address.`,
+    title: `Golf Cart Sales & Hire in ${province.name}`,
+    description: `Explore golf carts for sale and hire in ${province.name}, South Africa. Ask CartScout to confirm current availability, pricing and delivery for your location.`,
     path: `/locations/${province.slug}`,
+    imageAlt: `Golf cart sales and hire information for ${province.name}`,
   });
 }
 

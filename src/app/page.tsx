@@ -4,15 +4,15 @@ import HomePage from "@/components/home-page";
 import { getPublicProducts } from "@/lib/cms";
 
 export const metadata = createPageMetadata({
-  title: "Electric Golf Carts for Sale & Hire in South Africa",
+  title: "Golf Carts for Sale & Hire in South Africa",
   description:
-    "Browse electric golf carts by make, passenger capacity and recorded battery type. Confirm product specifications, availability, pricing, rentals and delivery with CartScout.",
+    "Shop electric golf carts for sale in South Africa or request a rental. Compare carts by passenger capacity, make and listed features, then confirm pricing and delivery with CartScout.",
   path: "/",
 });
 
 async function HomeContent() {
   const products = await getPublicProducts();
-  return <HomePage products={products} totalProductCount={products.length} />;
+  return <HomePage products={products} />;
 }
 
 export default function Home() {

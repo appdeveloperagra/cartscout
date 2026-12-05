@@ -14,7 +14,12 @@ export async function generateMetadata({ params }: UseCaseProps): Promise<Metada
   const { slug } = await params;
   const useCase = getUseCase(slug);
   if (!useCase) return {};
-  return createPageMetadata({ title: useCase.title, description: useCase.description, path: `/uses/${useCase.slug}` });
+  return createPageMetadata({
+    title: `${useCase.title} in South Africa`,
+    description: useCase.description,
+    path: `/uses/${useCase.slug}`,
+    imageAlt: `${useCase.title} - CartScout`,
+  });
 }
 
 export default async function UseCasePage({ params }: UseCaseProps) {

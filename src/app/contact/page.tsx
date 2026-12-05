@@ -5,8 +5,8 @@ import { createPageMetadata } from "@/lib/site-seo";
 import { EmailIcon, PhoneIcon, WhatsAppIcon } from "@/components/contact-icons";
 
 export const metadata = createPageMetadata({
-  title: "Contact",
-  description: "Contact CartScout about a golf cart listing, rental request, product details or delivery to your location.",
+  title: "Contact for Golf Cart Sales & Hire",
+  description: "Contact CartScout about golf carts for sale, golf cart hire, product details, pricing or delivery arrangements in South Africa.",
   path: "/contact",
 });
 

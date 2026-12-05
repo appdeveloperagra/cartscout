@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title: product.seoTitle?.trim() || product.name,
     description,
     path: `/${product.slug}`,
+    imageAlt: `${product.name} golf cart listing from CartScout`,
   });
 }
 

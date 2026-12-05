@@ -7,9 +7,9 @@ import { formatZar } from "@/lib/pricing";
 import { createPageMetadata, siteOrigin } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Golf Cart Hire Enquiries in South Africa",
+  title: "Golf Cart Hire & Rental in South Africa",
   description:
-    "Request a golf cart rental quote. CartScout confirms availability, delivery, collection and terms for each location and rental period.",
+    "Request golf cart hire or rental in South Africa. Share your dates, location and passenger needs so CartScout can confirm availability, pricing, delivery, collection and terms.",
   path: "/rent",
 });
 

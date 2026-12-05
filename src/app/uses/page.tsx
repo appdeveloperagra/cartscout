@@ -4,8 +4,8 @@ import { useCases } from "@/lib/use-cases";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Golf Carts by Use",
-  description: "Find golf cart options for golf courses, estates, resorts, businesses, private properties and events.",
+  title: "Golf Carts for Estates, Resorts & Businesses",
+  description: "Explore golf cart options for golf courses, residential estates, resorts, businesses, private properties and events in South Africa.",
   path: "/uses",
 });
 

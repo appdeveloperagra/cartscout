@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Golf Carts for Sale in South Africa",
-  description: "Browse golf carts by make, passenger capacity, powertrain and battery type. Confirm specifications, availability and delivery before purchase.",
+  description: "Browse golf carts for sale in South Africa by make, passenger capacity, powertrain and recorded battery type. Ask CartScout to confirm each cart's current specifications, price and delivery.",
   path: "/shop",
 });
 

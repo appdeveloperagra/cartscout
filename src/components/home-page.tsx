@@ -7,16 +7,14 @@ import {
   type CatalogProduct,
 } from "@/lib/products";
 import { HomeFaq } from "@/components/home-faq";
-import { HomeHighlights } from "@/components/home-highlights";
 import { PriceGuide } from "@/components/price-guide";
 import { formatZar, getCatalogPriceZar } from "@/lib/pricing";
 
 type HomePageProps = {
   products: CatalogProduct[];
-  totalProductCount: number;
 };
 
-export default function HomePage({ products, totalProductCount }: HomePageProps) {
+export default function HomePage({ products }: HomePageProps) {
   const electricProducts = products.filter((product) => getCatalogPowertrain(product) === "electric");
   const heroProduct = electricProducts[0] ?? products[0];
   const featuredProducts = (electricProducts.length ? electricProducts : products).slice(1, 7);
@@ -32,11 +30,11 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
       <section className="hero">
         <div className="hero-copy">
           <div className="eyebrow"><span /> ELECTRIC GOLF CARTS · SOUTH AFRICA</div>
-          <h1>Electric golf carts.<br /><em>Buy or rent with confidence.</em></h1>
-          <p>Explore electric golf carts and compare listings by passenger capacity, make and recorded battery type. Ask CartScout to confirm each cart&apos;s specifications, availability and delivery options for your location.</p>
+          <h1>Electric golf carts.<br /><em>Made for your kind of journey.</em></h1>
+          <p>Explore carts by passenger capacity, make and listed features. Shortlist a favourite, then ask CartScout to confirm its details and help with your next step.</p>
           <div className="hero-actions">
-            <Link className="button button-dark" href="/shop/electric-golf-carts">Browse electric carts <span aria-hidden="true">→</span></Link>
-            <Link className="text-link" href="/rent">Need a rental? <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-dark" href="/shop/electric-golf-carts">Explore electric carts <span aria-hidden="true">→</span></Link>
+            <Link className="text-link" href="/rent">Plan a rental <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="hero-proof">
             <span className="proof-stars" aria-hidden="true">✓</span>
@@ -44,7 +42,7 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
           </div>
         </div>
         <div className="hero-art" aria-label="Featured golf cart">
-          <div className="hero-sticker"><span>THE OPEN ROAD</span><strong>IS CALLING</strong><span>Make it a good one.</span></div>
+          <div className="hero-sticker"><span>YOUR NEXT</span><strong>ADVENTURE</strong><span>Starts with a ride.</span></div>
           <div className="hero-image-frame">
             {heroProduct?.imageUrl ? (
               <Image
@@ -57,52 +55,39 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
               />
             ) : <div className="product-image-empty" aria-hidden="true" />}
           </div>
-          <div className="hero-caption"><span>FEATURED CART</span><span>{heroProduct?.name}</span></div>
+          <div className="hero-caption"><span>TAKE A CLOSER LOOK</span><span>{heroProduct?.name}</span></div>
           <span className="hero-sun" aria-hidden="true" />
           <span className="hero-leaf leaf-one" aria-hidden="true">✳</span>
           <span className="hero-leaf leaf-two" aria-hidden="true">✳</span>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Catalog information">
-        <div><strong>{totalProductCount}</strong><span>carts in our collection</span></div>
-        <div><strong>Price estimates</strong><span>not confirmed quotes</span></div>
-        <div><strong>Confirm first</strong><span>availability and delivery</span></div>
-      </section>
-
-      <section className="seat-categories" aria-labelledby="seat-categories-title">
-        <div className="eyebrow"><span /> FIND THE RIGHT SIZE</div>
-        <h2 id="seat-categories-title">How many passengers?</h2>
-        <div className="seat-category-grid">
-          <Link className="seat-category" href="/shop/2-seater-golf-carts">
-            <span className="seat-category-count">02</span>
-            <strong>2 passengers</strong>
-            <span>Browse compact carts <span aria-hidden="true">→</span></span>
+      <section className="home-pathways" aria-labelledby="home-pathways-title">
+        <div className="home-pathways-heading">
+          <div className="eyebrow"><span /> START WITH YOUR PLAN</div>
+          <h2 id="home-pathways-title">What brings you here?</h2>
+        </div>
+        <div className="home-pathways-grid">
+          <Link className="home-pathway home-pathway-buy" href="/shop/electric-golf-carts">
+            <span className="home-pathway-index">01 / SHOP</span>
+            <strong>Find your cart.</strong>
+            <span className="home-pathway-copy">Explore electric carts by size, make and features.</span>
+            <span className="home-pathway-arrow" aria-hidden="true">↗</span>
           </Link>
-          <Link className="seat-category" href="/shop/4-seater-golf-carts">
-            <span className="seat-category-count">04</span>
-            <strong>4 passengers</strong>
-            <span>Find room for more <span aria-hidden="true">→</span></span>
+          <Link className="home-pathway home-pathway-rent" href="/rent">
+            <span className="home-pathway-index">02 / RENT</span>
+            <strong>Make it a getaway.</strong>
+            <span className="home-pathway-copy">Tell us when and where you need a cart.</span>
+            <span className="home-pathway-arrow" aria-hidden="true">↗</span>
           </Link>
-          <Link className="seat-category" href="/shop/6-seater-golf-carts">
-            <span className="seat-category-count">06</span>
-            <strong>6 passengers</strong>
-            <span>Explore group carts <span aria-hidden="true">→</span></span>
+          <Link className="home-pathway home-pathway-guide" href="/guides">
+            <span className="home-pathway-index">03 / GET INSPIRED</span>
+            <strong>Not sure where to start?</strong>
+            <span className="home-pathway-copy">Get practical help choosing the right ride.</span>
+            <span className="home-pathway-arrow" aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
-
-      <section className="seat-categories" aria-labelledby="shop-by-brand-title">
-        <div className="eyebrow"><span /> SHOP BY BRAND</div>
-        <h2 id="shop-by-brand-title">Choose a trusted make.</h2>
-        <div className="seat-category-grid">
-          <Link className="seat-category" href="/shop/club-car"><span className="seat-category-count">01</span><strong>Club Car</strong><span>Explore Club Car carts <span aria-hidden="true">→</span></span></Link>
-          <Link className="seat-category" href="/shop/e-z-go"><span className="seat-category-count">02</span><strong>E-Z-GO</strong><span>Explore E-Z-GO carts <span aria-hidden="true">→</span></span></Link>
-          <Link className="seat-category" href="/shop/yamaha"><span className="seat-category-count">03</span><strong>Yamaha</strong><span>Explore Yamaha carts <span aria-hidden="true">→</span></span></Link>
-        </div>
-      </section>
-
-      <PriceGuide products={products} />
 
       <section className="home-featured">
         <div className="section-heading">
@@ -110,7 +95,7 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
             <div className="eyebrow"><span /> A FEW FROM THE COLLECTION</div>
             <h2>Find a cart that fits <em>your day.</em></h2>
           </div>
-          <p>Compare the listed makes and passenger capacities, then contact CartScout to confirm product details, availability and delivery options.</p>
+          <p>Explore a few listings from our collection. Ask us to confirm the details and availability for the cart you like.</p>
         </div>
         <div className="product-grid">
           {featuredProducts.map((product) => (
@@ -158,9 +143,44 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
           ))}
         </div>
         <div className="featured-cta">
-          <Link className="button button-dark" href="/shop">View full inventory <span aria-hidden="true">→</span></Link>
+          <Link className="button button-dark" href="/shop">Explore all carts <span aria-hidden="true">→</span></Link>
         </div>
       </section>
+
+      <section className="home-browse" aria-labelledby="home-browse-title">
+        <div className="eyebrow"><span /> MAKE IT YOURS</div>
+        <h2 id="home-browse-title">Explore what matters to you.</h2>
+        <div className="home-browse-group">
+          <h3>Choose by passenger capacity</h3>
+          <div className="seat-category-grid">
+            <Link className="seat-category" href="/shop/2-seater-golf-carts">
+              <span className="seat-category-count">02</span>
+              <strong>2 passengers</strong>
+              <span>Browse compact carts <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link className="seat-category" href="/shop/4-seater-golf-carts">
+              <span className="seat-category-count">04</span>
+              <strong>4 passengers</strong>
+              <span>Find room for more <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link className="seat-category" href="/shop/6-seater-golf-carts">
+              <span className="seat-category-count">06</span>
+              <strong>6 passengers</strong>
+              <span>Explore group carts <span aria-hidden="true">→</span></span>
+            </Link>
+          </div>
+        </div>
+        <div className="home-browse-group">
+          <h3>Browse popular makes</h3>
+          <div className="seat-category-grid">
+            <Link className="seat-category" href="/shop/club-car"><span className="seat-category-count">01</span><strong>Club Car</strong><span>Explore Club Car carts <span aria-hidden="true">→</span></span></Link>
+            <Link className="seat-category" href="/shop/e-z-go"><span className="seat-category-count">02</span><strong>E-Z-GO</strong><span>Explore E-Z-GO carts <span aria-hidden="true">→</span></span></Link>
+            <Link className="seat-category" href="/shop/yamaha"><span className="seat-category-count">03</span><strong>Yamaha</strong><span>Explore Yamaha carts <span aria-hidden="true">→</span></span></Link>
+          </div>
+        </div>
+      </section>
+
+      <PriceGuide products={products} />
 
       <section className="purchase-steps" id="how-it-works">
         <div className="section-heading">
@@ -170,12 +190,23 @@ export default function HomePage({ products, totalProductCount }: HomePageProps)
           </div>
         </div>
         <div className="steps-grid">
-          <article><span>01</span><h3>Explore all makes and models</h3><p>Browse our golf carts by brand and passenger capacity to find the right fit for you.</p></article>
-          <article><span>02</span><h3>Send an enquiry</h3><p>Tell us which cart you want to buy, or share your dates for a rental request.</p></article>
-          <article><span>03</span><h3>Confirm the details</h3><p>We&apos;ll verify availability, answer your questions, and arrange the next steps together.</p></article>
+          <article><span>01</span><h3>Explore your options</h3><p>Browse carts by brand and passenger capacity to find options that suit your plans.</p></article>
+          <article><span>02</span><h3>Tell us what you need</h3><p>Enquire about a cart or share your dates and location for a rental request.</p></article>
+          <article><span>03</span><h3>Plan the next step</h3><p>We&apos;ll help confirm the details, availability and arrangements for your request.</p></article>
         </div>
       </section>
-      <HomeHighlights />
+
+      <section className="home-final-cta" aria-labelledby="home-final-cta-title">
+        <div>
+          <div className="eyebrow"><span /> YOUR NEXT JOURNEY STARTS HERE</div>
+          <h2 id="home-final-cta-title">Let&apos;s find the right ride for you.</h2>
+          <p>Whether you&apos;re buying or planning a rental, CartScout can help you take the next step.</p>
+        </div>
+        <div className="home-final-cta-actions">
+          <Link className="button button-light" href="/shop">Explore carts <span aria-hidden="true">→</span></Link>
+          <Link className="home-final-cta-link" href="/rent">Plan a rental <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
       <HomeFaq />
     </main>
   );

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata = createPageMetadata({
-  title: "About CartScout",
-  description: "Learn how CartScout helps customers compare golf carts and enquire about purchase, rental and delivery options.",
+  title: "How CartScout Helps You Find a Golf Cart",
+  description: "Learn how CartScout brings golf carts for sale, rental requests and practical buying guidance together for customers in South Africa.",
   path: "/about",
 });
 
